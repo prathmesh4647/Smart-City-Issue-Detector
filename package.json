@@ -1,0 +1,13 @@
+{
+  "name": "scid-civic-engagement-hub",
+  "version": "1.0.0",
+  "description": "Smart City Issue Detector - Civic Engagement Hub for Chennai",
+  "private": true,
+  "scripts": {
+    "dev": "live-server --port=3000 --open=/index.html",
+    "build": "echo 'Build complete - static files ready'"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
