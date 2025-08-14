@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCID - Smart City Issue Detector | Civic Engagement Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/main.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-city"></i>
+                <span>SCID</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#map" class="nav-link">Live Map</a></li>
+                <li><a href="#ngos" class="nav-link">NGOs</a></li>
+                <li><a href="#learn-more" class="nav-link">Learn More</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="{{ url_for('login') }}" class="nav-link btn-login">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Our City, Our Responsibility.<br>
+                    Let's Build a Better Chennai, Together.
+                </h1>
+                <p class="hero-subtitle">
+                    Join thousands of citizens and NGOs working together to make Chennai cleaner, safer, and more beautiful.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="1247">0</div>
+                        <div class="stat-label">Issues Resolved</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="3421">0</div>
+                        <div class="stat-label">Active Volunteers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="89">0</div>
+                        <div class="stat-label">Partner NGOs</div>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="openReportModal()">
+                        <i class="fas fa-plus"></i>
+                        Report an Issue
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('ngos')">
+                        <i class="fas fa-hands-helping"></i>
+                        Get Involved
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Issue Map -->
+    <section id="map" class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Live Issue Map</h2>
+                <p>See real-time civic issues across Chennai and join efforts to resolve them</p>
+            </div>
+            <div class="map-container">
+                <div id="issueMap" class="map"></div>
+                <div class="map-legend">
+                    <h4>Issue Types</h4>
+                    <div class="legend-item">
+                        <span class="legend-icon garbage"></span>
+                        <span>Garbage</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon pothole"></span>
+                        <span>Potholes</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon streetlight"></span>
+                        <span>Street Lights</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon water"></span>
+                        <span>Water Issues</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Simple steps to make a difference in your community</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>See & Report</h3>
+                    <p>Citizens report issues via the app or website</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Connect & Collaborate</h3>
+                    <p>NGOs adopt issues and create events</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Act & Resolve</h3>
+                    <p>Volunteers join drives to fix the problem</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured NGOs -->
+    <section id="ngos" class="featured-ngos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured NGOs</h2>
+                <p>Meet the organizations making a difference in Chennai</p>
+            </div>
+            <div class="ngo-carousel">
+                <div class="ngo-card">
+                    <div class="ngo-logo">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Chennai Green Initiative</h3>
+                    <p>Dedicated to creating a greener, cleaner Chennai through community action</p>
+                    <button class="btn btn-outline" onclick="viewNGO('cgi')">Learn More</button>
+                </div>
+                <div class="ngo-card">
+                    <div class="ngo-logo">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h3>Road Safety Foundation</h3>
+                    <p>Working towards safer roads and better infrastructure in Chennai</p>
+                    <button class="btn btn-outline" onclick="viewNGO('rsf')">Learn More</button>
+                </div>
+                <div class="ngo-card">
+                    <div class="ngo-logo">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Water Warriors</h3>
+                    <p>Addressing water-related issues and promoting water conservation</p>
+                    <button class="btn btn-outline" onclick="viewNGO('ww')">Learn More</button>
+                </div>
+                <div class="ngo-card">
+                    <div class="ngo-logo">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h3>Clean Chennai Collective</h3>
+                    <p>Organizing cleanup drives and waste management initiatives</p>
+                    <button class="btn btn-outline" onclick="viewNGO('ccc')">Learn More</button>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn prev" onclick="scrollCarousel(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn next" onclick="scrollCarousel(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="success-stories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Success Stories</h2>
+                <p>Real impact from real people in our community</p>
+            </div>
+            <div class="stories-grid">
+                <div class="story-card">
+                    <div class="story-images">
+                        <div class="before-after">
+                            <div class="image-container">
+                                <img src="{{ url_for('static', filename='images/marina_beach_before.png') }}" alt="Marina Beach Before Cleanup - Polluted with garbage and plastic waste">
+                                <div class="image-label before-label">BEFORE</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="{{ url_for('static', filename='images/marina_beach_after.png') }}" alt="Marina Beach After Cleanup - Clean shoreline with volunteers">
+                                <div class="image-label after-label">AFTER</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <h3>Marina Beach Cleanup</h3>
+                        <p>Led by Chennai Green Initiative, 150+ volunteers cleaned up 2km of beachfront, removing plastic waste and restoring the beach's natural beauty</p>
+                        <div class="story-meta">
+                            <span><i class="fas fa-users"></i> 150 Volunteers</span>
+                            <span><i class="fas fa-calendar"></i> Aug 15, 2024</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Marina Beach, Chennai</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-card">
+                    <div class="story-images">
+                        <div class="before-after">
+                            <div class="image-container">
+                                <img src="{{ url_for('static', filename='images/anna_nagar_before.png') }}" alt="Anna Nagar Park Before Restoration - Damaged roads, broken lights, and debris">
+                                <div class="image-label before-label">BEFORE</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="{{ url_for('static', filename='images/anna_nagar_after.png') }}" alt="Anna Nagar Park After Restoration - Clean paths, new lights, and benches">
+                                <div class="image-label after-label">AFTER</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <h3>Anna Nagar Park Restoration</h3>
+                        <p>Road Safety Foundation transformed the neglected park by repairing 15 potholes, installing new solar street lights, and adding comfortable seating areas</p>
+                        <div class="story-meta">
+                            <span><i class="fas fa-users"></i> 75 Volunteers</span>
+                            <span><i class="fas fa-calendar"></i> Aug 10, 2024</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Anna Nagar, Chennai</span>
+                            <span><i class="fas fa-clock"></i> 12 Hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learn More Section -->
+    <section id="learn-more" class="learn-more-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Learn More About Our Impact</h2>
+                <p>Discover how SCID is transforming Chennai through community engagement and civic action</p>
+            </div>
+            
+            <div class="learn-more-grid">
+                <div class="learn-more-card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Project Statistics</h3>
+                    <p>Track the real-time impact of community projects across Chennai. See how many issues have been resolved and projects completed.</p>
+                    <ul class="impact-list">
+                        <li><i class="fas fa-check-circle"></i> 150+ civic issues resolved</li>
+                        <li><i class="fas fa-check-circle"></i> 25+ community projects completed</li>
+                        <li><i class="fas fa-check-circle"></i> 500+ volunteers engaged</li>
+                        <li><i class="fas fa-check-circle"></i> ₹2.5M+ in community investment</li>
+                    </ul>
+                </div>
+                
+                <div class="learn-more-card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Stories</h3>
+                    <p>Read inspiring stories from citizens, NGOs, and organizations making a difference in Chennai's neighborhoods.</p>
+                    <div class="story-highlights">
+                        <div class="story-item">
+                            <h4>Marina Beach Cleanup</h4>
+                            <p>150+ volunteers removed 2 tons of plastic waste, restoring 2km of beachfront to its natural beauty. The cleanup included specialized equipment and proper waste segregation.</p>
+                            <div class="story-details">
+                                <span><i class="fas fa-clock"></i> 8 hours</span>
+                                <span><i class="fas fa-recycle"></i> 2 tons waste</span>
+                            </div>
+                        </div>
+                        <div class="story-item">
+                            <h4>Anna Nagar Park Restoration</h4>
+                            <p>75 volunteers transformed a neglected park by repairing 15 potholes, installing solar street lights, and adding comfortable seating areas with proper landscaping.</p>
+                            <div class="story-details">
+                                <span><i class="fas fa-clock"></i> 12 hours</span>
+                                <span><i class="fas fa-lightbulb"></i> 8 lights</span>
+                            </div>
+                        </div>
+                        <div class="story-item">
+                            <h4>Adyar River Cleanup</h4>
+                            <p>200+ volunteers cleaned 3km of Adyar riverbank, removing plastic waste and restoring the natural ecosystem.</p>
+                            <div class="story-details">
+                                <span><i class="fas fa-clock"></i> 10 hours</span>
+                                <span><i class="fas fa-recycle"></i> 1.5 tons waste</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="learn-more-card">
+                    <div class="card-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>How It Works</h3>
+                    <p>Understand the complete process from issue reporting to project completion and community impact.</p>
+                    <div class="process-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Report Issues</h4>
+                                <p>Citizens report civic issues through our platform with location tracking and photo evidence.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Community Action</h4>
+                                <p>NGOs and volunteers adopt issues, creating action plans and mobilizing resources.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Project Execution</h4>
+                                <p>Teams work together to implement solutions, with real-time progress tracking.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Impact Measurement</h4>
+                                <p>Before and after documentation shows the real impact of community action.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="learn-more-card">
+                    <div class="card-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Get Involved</h3>
+                    <p>Join the movement to make Chennai a better place. There are multiple ways to contribute to your community.</p>
+                    <div class="involvement-options">
+                        <div class="option">
+                            <i class="fas fa-flag"></i>
+                            <h4>Report Issues</h4>
+                            <p>Use our platform to report civic issues in your neighborhood.</p>
+                        </div>
+                        <div class="option">
+                            <i class="fas fa-hands-helping"></i>
+                            <h4>Volunteer</h4>
+                            <p>Join community projects and make a direct impact in your area.</p>
+                        </div>
+                        <div class="option">
+                            <i class="fas fa-building"></i>
+                            <h4>Partner with NGOs</h4>
+                            <p>Organizations can collaborate on larger community development projects.</p>
+                        </div>
+                        <div class="option">
+                            <i class="fas fa-share-alt"></i>
+                            <h4>Spread Awareness</h4>
+                            <p>Help educate others about civic responsibility and community engagement.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="learn-more-card">
+                    <div class="card-icon">
+                        <i class="fas fa-park"></i>
+                    </div>
+                    <h3>Anna Nagar Park Transformation</h3>
+                    <p>Discover the complete story of how a neglected park became a community hub through collaborative effort.</p>
+                    <div class="project-details">
+                        <div class="detail-section">
+                            <h4>Before the Restoration</h4>
+                            <ul class="detail-list">
+                                <li><i class="fas fa-exclamation-triangle"></i> 15 dangerous potholes</li>
+                                <li><i class="fas fa-lightbulb"></i> Broken street lights</li>
+                                <li><i class="fas fa-trash"></i> Accumulated debris</li>
+                                <li><i class="fas fa-bench"></i> Damaged seating areas</li>
+                            </ul>
+                        </div>
+                        <div class="detail-section">
+                            <h4>After the Restoration</h4>
+                            <ul class="detail-list">
+                                <li><i class="fas fa-check-circle"></i> Smooth walking paths</li>
+                                <li><i class="fas fa-solar-panel"></i> Solar-powered lighting</li>
+                                <li><i class="fas fa-seedling"></i> Landscaped gardens</li>
+                                <li><i class="fas fa-users"></i> Community gathering spaces</li>
+                            </ul>
+                        </div>
+                        <div class="impact-metrics">
+                            <div class="metric">
+                                <span class="metric-number">75</span>
+                                <span class="metric-label">Volunteers</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-number">12</span>
+                                <span class="metric-label">Hours</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-number">₹50K</span>
+                                <span class="metric-label">Investment</span>
+                            </div>
+                        </div>
+                        <div class="technical-details">
+                            <h4>Technical Achievements</h4>
+                            <div class="tech-grid">
+                                <div class="tech-item">
+                                    <i class="fas fa-tools"></i>
+                                    <span>Road Repair</span>
+                                </div>
+                                <div class="tech-item">
+                                    <i class="fas fa-solar-panel"></i>
+                                    <span>Solar Lighting</span>
+                                </div>
+                                <div class="tech-item">
+                                    <i class="fas fa-seedling"></i>
+                                    <span>Landscaping</span>
+                                </div>
+                                <div class="tech-item">
+                                    <i class="fas fa-paint-brush"></i>
+                                    <span>Beautification</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="learn-more-cta">
+                <h3>Ready to Make a Difference?</h3>
+                <p>Join thousands of Chennai citizens who are already making their neighborhoods better places to live.</p>
+                <div class="cta-buttons">
+                    <a href="#map" class="btn btn-primary">
+                        <i class="fas fa-map-marked-alt"></i>
+                        View Live Map
+                    </a>
+                    <a href="#report-issue" class="btn btn-secondary" onclick="openReportModal()">
+                        <i class="fas fa-flag"></i>
+                        Report an Issue
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SCID</h3>
+                    <p>Smart City Issue Detector - Empowering citizens to build a better Chennai together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#map">Live Map</a></li>
+                        <li><a href="#ngos">NGOs</a></li>
+                        <li><a href="{{ url_for('login') }}">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@scid-chennai.org</p>
+                    <p><i class="fas fa-phone"></i> +91 44 1234 5678</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SCID. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Report Issue Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeReportModal()">&times;</span>
+            <h2><i class="fas fa-exclamation-triangle"></i> Report an Issue</h2>
+            <p class="modal-subtitle">Help us keep Chennai clean and safe by reporting civic issues</p>
+            
+            <form id="reportForm">
+                <div class="form-group">
+                    <label for="issueType">
+                        <span class="issue-type-indicator" id="typeIndicator"></span>
+                        Issue Type *
+                    </label>
+                    <select id="issueType" required onchange="updateTypeIndicator()">
+                        <option value="">Select issue type</option>
+                        <option value="garbage">🗑️ Garbage & Waste</option>
+                        <option value="pothole">🕳️ Pothole & Road Damage</option>
+                        <option value="streetlight">💡 Street Light Issues</option>
+                        <option value="water">💧 Water & Drainage</option>
+                        <option value="traffic">🚦 Traffic & Signage</option>
+                        <option value="other">❓ Other Issues</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="issuePriority">Priority Level</label>
+                    <select id="issuePriority">
+                        <option value="low">🟢 Low - Minor inconvenience</option>
+                        <option value="medium" selected>🟡 Medium - Affects daily life</option>
+                        <option value="high">🔴 High - Safety hazard</option>
+                        <option value="urgent">🚨 Urgent - Immediate attention needed</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="issueDescription">Description *</label>
+                    <textarea id="issueDescription" placeholder="Please provide a detailed description of the issue, including any specific details that would help identify and resolve it..." required rows="4"></textarea>
+                    <small class="form-help">Be specific about the location and nature of the problem</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="issueLocation">Location *</label>
+                    <input type="text" id="issueLocation" placeholder="Enter exact location, landmark, or address" required>
+                    <small class="form-help">The more specific the location, the faster we can resolve it</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="issueImage">Upload Image (Optional)</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="issueImage" accept="image/*" onchange="previewImage(this)">
+                        <div class="file-upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Click to upload or drag and drop</span>
+                            <small>PNG, JPG up to 5MB</small>
+                        </div>
+                    </div>
+                    <div id="imagePreview" class="image-preview" style="display: none;">
+                        <img id="previewImg" src="" alt="Preview">
+                        <button type="button" class="remove-image" onclick="removeImage()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="issueContact">Contact Information (Optional)</label>
+                    <input type="email" id="issueContact" placeholder="Your email for updates (optional)">
+                    <small class="form-help">We'll notify you when the issue is resolved</small>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeReportModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Report
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modal.js') }}"></script>
+</body>
+</html>

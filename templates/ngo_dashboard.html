@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Dashboard - SCID Civic Engagement Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/main.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="{{ url_for('index') }}">
+                        <i class="fas fa-city"></i>
+                        <span>SCID</span>
+                    </a>
+                </div>
+                <div class="user-info">
+                    <span id="ngo-name">Loading...</span>
+                    <a href="{{ url_for('logout') }}" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Stats Overview -->
+                <div class="stats-section">
+                    <h2>Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="total-events">0</h3>
+                                <p>Total Events</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="total-volunteers">0</h3>
+                                <p>Total Volunteers</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="adopted-issues">0</h3>
+                                <p>Adopted Issues</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="resolved-issues">0</h3>
+                                <p>Resolved Issues</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="actions-section">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="showCreateEventModal()">
+                            <i class="fas fa-plus"></i>
+                            Create Event
+                        </button>
+                        <button class="btn btn-secondary" onclick="showAdoptIssueModal()">
+                            <i class="fas fa-handshake"></i>
+                            Adopt Issue
+                        </button>
+                        <button class="btn btn-secondary" onclick="showUpdateProfileModal()">
+                            <i class="fas fa-edit"></i>
+                            Update Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="events-section">
+                    <div class="section-header">
+                        <h2>Upcoming Events</h2>
+                        <button class="btn btn-outline" onclick="loadEvents()">
+                            <i class="fas fa-refresh"></i>
+                            Refresh
+                        </button>
+                    </div>
+                    <div id="events-list" class="events-list">
+                        <div class="loading">Loading events...</div>
+                    </div>
+                </div>
+
+                <!-- Adopted Issues -->
+                <div class="issues-section">
+                    <div class="section-header">
+                        <h2>Adopted Issues</h2>
+                        <button class="btn btn-outline" onclick="loadAdoptedIssues()">
+                            <i class="fas fa-refresh"></i>
+                            Refresh
+                        </button>
+                    </div>
+                    <div id="adopted-issues-list" class="issues-list">
+                        <div class="loading">Loading adopted issues...</div>
+                    </div>
+                </div>
+
+                <!-- Recent Volunteers -->
+                <div class="volunteers-section">
+                    <div class="section-header">
+                        <h2>Recent Volunteers</h2>
+                        <button class="btn btn-outline" onclick="loadVolunteers()">
+                            <i class="fas fa-refresh"></i>
+                            Refresh
+                        </button>
+                    </div>
+                    <div id="volunteers-list" class="volunteers-list">
+                        <div class="loading">Loading volunteers...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Event Modal -->
+    <div id="createEventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Event</h3>
+                <span class="close" onclick="closeModal('createEventModal')">&times;</span>
+            </div>
+            <form id="createEventForm" class="modal-form">
+                <div class="form-group">
+                    <label for="eventTitle">Event Title</label>
+                    <input type="text" id="eventTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Date</label>
+                        <input type="date" id="eventDate" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Time</label>
+                        <input type="time" id="eventTime" name="time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation" name="location" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventMaxVolunteers">Max Volunteers</label>
+                    <input type="number" id="eventMaxVolunteers" name="max_volunteers" min="1" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('createEventModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Adopt Issue Modal -->
+    <div id="adoptIssueModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adopt an Issue</h3>
+                <span class="close" onclick="closeModal('adoptIssueModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="available-issues" class="issues-grid">
+                    <div class="loading">Loading available issues...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Profile Modal -->
+    <div id="updateProfileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update NGO Profile</h3>
+                <span class="close" onclick="closeModal('updateProfileModal')">&times;</span>
+            </div>
+            <form id="updateProfileForm" class="modal-form">
+                <div class="form-group">
+                    <label for="ngoName">NGO Name</label>
+                    <input type="text" id="ngoName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="ngoDescription">Description</label>
+                    <textarea id="ngoDescription" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="ngoContact">Contact Email</label>
+                    <input type="email" id="ngoContact" name="contact_email" required>
+                </div>
+                <div class="form-group">
+                    <label for="ngoPhone">Phone</label>
+                    <input type="tel" id="ngoPhone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="ngoAddress">Address</label>
+                    <textarea id="ngoAddress" name="address" rows="3" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('updateProfileModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/ngo_dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SCID Civic Engagement Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/main.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard-container {
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .dashboard-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .user-info h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        
+        .user-info p {
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .dashboard-content {
+            padding: 40px 0;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .dashboard-card h3 {
+            margin: 0 0 20px 0;
+            color: #333;
+            font-size: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .ngo-list, .event-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .ngo-item, .event-item {
+            padding: 15px;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .ngo-item:hover, .event-item:hover {
+            border-color: #667eea;
+        }
+        
+        .ngo-info h4, .event-info h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        
+        .ngo-info p, .event-info p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 1px solid #667eea;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="container">
+                <div class="user-info">
+                    <h1>Welcome, {{ current_user.full_name }}!</h1>
+                    <p>Your civic engagement dashboard</p>
+                </div>
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+        
+        <main class="dashboard-content">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="joinedNGOs">0</div>
+                        <div class="stat-label">Joined NGOs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="upcomingEvents">0</div>
+                        <div class="stat-label">Upcoming Events</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalEvents">0</div>
+                        <div class="stat-label">Total Events</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>My NGOs</h3>
+                        <ul class="ngo-list" id="myNGOs">
+                            <li class="empty-state">
+                                <i class="fas fa-hands-helping"></i>
+                                <p>You haven't joined any NGOs yet</p>
+                                <a href="{{ url_for('ngos') }}" class="btn-small btn-primary">Browse NGOs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Upcoming Events</h3>
+                        <ul class="event-list" id="upcomingEventsList">
+                            <li class="empty-state">
+                                <i class="fas fa-calendar-alt"></i>
+                                <p>No upcoming events</p>
+                                <a href="{{ url_for('ngos') }}" class="btn-small btn-primary">Find Events</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Recent Activity</h3>
+                    <div id="recentActivity">
+                        <div class="empty-state">
+                            <i class="fas fa-chart-line"></i>
+                            <p>No recent activity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Load user dashboard data
+        async function loadDashboardData() {
+            try {
+                // Load user's NGOs
+                const ngosResponse = await fetch('/api/user/ngos');
+                if (ngosResponse.ok) {
+                    const ngos = await ngosResponse.json();
+                    updateNGOsList(ngos);
+                    document.getElementById('joinedNGOs').textContent = ngos.length;
+                }
+                
+                // Load upcoming events
+                const eventsResponse = await fetch('/api/user/events');
+                if (eventsResponse.ok) {
+                    const events = await eventsResponse.json();
+                    updateEventsList(events);
+                    document.getElementById('upcomingEvents').textContent = events.length;
+                }
+                
+                // Load total events count
+                const totalEventsResponse = await fetch('/api/user/events/total');
+                if (totalEventsResponse.ok) {
+                    const totalEvents = await totalEventsResponse.json();
+                    document.getElementById('totalEvents').textContent = totalEvents.count;
+                }
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+        
+        function updateNGOsList(ngos) {
+            const container = document.getElementById('myNGOs');
+            
+            if (ngos.length === 0) {
+                container.innerHTML = `
+                    <li class="empty-state">
+                        <i class="fas fa-hands-helping"></i>
+                        <p>You haven't joined any NGOs yet</p>
+                        <a href="{{ url_for('ngos') }}" class="btn-small btn-primary">Browse NGOs</a>
+                    </li>
+                `;
+                return;
+            }
+            
+            container.innerHTML = ngos.map(ngo => `
+                <li class="ngo-item">
+                    <div class="ngo-info">
+                        <h4>${ngo.name}</h4>
+                        <p>${ngo.cause} • ${ngo.location}</p>
+                    </div>
+                    <a href="/ngos/${ngo.id}" class="btn-small btn-outline">View</a>
+                </li>
+            `).join('');
+        }
+        
+        function updateEventsList(events) {
+            const container = document.getElementById('upcomingEventsList');
+            
+            if (events.length === 0) {
+                container.innerHTML = `
+                    <li class="empty-state">
+                        <i class="fas fa-calendar-alt"></i>
+                        <p>No upcoming events</p>
+                        <a href="{{ url_for('ngos') }}" class="btn-small btn-primary">Find Events</a>
+                    </li>
+                `;
+                return;
+            }
+            
+            container.innerHTML = events.map(event => `
+                <li class="event-item">
+                    <div class="event-info">
+                        <h4>${event.title}</h4>
+                        <p>${event.ngo_name} • ${new Date(event.date).toLocaleDateString()}</p>
+                    </div>
+                    <a href="/events/${event.id}" class="btn-small btn-primary">View</a>
+                </li>
+            `).join('');
+        }
+        
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', loadDashboardData);
+    </script>
+</body>
+</html>
+

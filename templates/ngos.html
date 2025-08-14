@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Directory - SCID Civic Engagement Hub</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/ngos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-city"></i>
+                <span>SCID</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#map" class="nav-link">Live Map</a></li>
+                <li><a href="ngos.html" class="nav-link active">NGOs</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>NGO Directory</h1>
+            <p>Connect with organizations making a difference in Chennai</p>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search NGOs by name, cause, or location...">
+                </div>
+                <div class="filter-container">
+                    <select id="causeFilter">
+                        <option value="">All Causes</option>
+                        <option value="cleanliness">Cleanliness</option>
+                        <option value="road-safety">Road Safety</option>
+                        <option value="water">Water Issues</option>
+                        <option value="greening">Urban Greening</option>
+                        <option value="education">Education</option>
+                        <option value="health">Health</option>
+                    </select>
+                    <select id="locationFilter">
+                        <option value="">All Locations</option>
+                        <option value="central">Central Chennai</option>
+                        <option value="north">North Chennai</option>
+                        <option value="south">South Chennai</option>
+                        <option value="west">West Chennai</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NGO Grid -->
+    <section class="ngo-grid-section">
+        <div class="container">
+            <div class="results-info">
+                <span id="resultsCount">Showing all NGOs</span>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="ngo-grid" id="ngoGrid">
+                <!-- NGO cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SCID</h3>
+                    <p>Smart City Issue Detector - Empowering citizens to build a better Chennai together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#map">Live Map</a></li>
+                        <li><a href="ngos.html">NGOs</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@scid-chennai.org</p>
+                    <p><i class="fas fa-phone"></i> +91 44 1234 5678</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SCID. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/ngos.js"></script>
+</body>
+</html>
